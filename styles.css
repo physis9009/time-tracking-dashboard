@@ -26,7 +26,9 @@ main {
     justify-content: center;
     align-items: center;
     gap: 1.5rem;
-    color: var(--navy-200);
+
+    box-sizing: border-box;
+    padding: 5rem clamp(1rem, 6%, 4rem);
 }
 
 .card {
@@ -41,28 +43,63 @@ main {
     justify-content: start;
     align-items: center;
     gap: 1.5rem;
+    padding: 2rem;
 }
 
 .person > img {
     border-radius: 50%;
-    width: 20%;
-    outline: 0.25rem solid white;
+    width: 4rem;
+    outline: 0.125rem solid white;
+}
+
+.person > div > span {
+    color: var(--navy-200);
+}
+
+.name {
+    color: whitesmoke;
+    font-size: 1.5rem;
 }
 
 .switch {
     display: flex;
     flex-direction: row;
-    justify-content: center;
+    justify-content: space-around;
     align-items: center;
+    color: var(--purple-500);
+    font-size: 1.125rem;
+    padding-block-start: 1rem;
+    padding-block-end: 1.5rem;
+}
+
+.header {
+    background-color: var(--navy-900);
+}
+
+.header ~ .card {
+    position: relative;
+    overflow: hidden;
+}
+
+.header ~ .card > img {
+    position: absolute;
+    right: 1rem;
+    top: -0.6rem;
+    overflow: hidden;
+    z-index: 1;
 }
 
 .inner {
     background-color: var(--navy-900);
     border-radius: 1rem;
+    margin-block-start: 2.25rem;
+    z-index: 10;
+    /* 设置position后才能使该z-index生效，让.inner置于img之上 */
+    position: relative;
 }
 
-.header {
-    background-color: var(--navy-900);
+.inner > h2 {
+    color: whitesmoke;
 }
 
 .work {
