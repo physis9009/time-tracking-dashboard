@@ -28,11 +28,13 @@ main {
     gap: 1.5rem;
 
     box-sizing: border-box;
-    padding: 5rem clamp(1rem, 6%, 4rem);
+    padding: 5rem clamp(1.25rem, 6%, 4rem);
 }
 
 .card {
     border-radius: 1rem;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .person {
@@ -54,11 +56,14 @@ main {
 
 .person > div > span {
     color: var(--navy-200);
+    font-size: 0.9rem;
+    font-weight: 300;
 }
 
 .name {
     color: whitesmoke;
     font-size: 1.5rem;
+    font-weight: 300;
 }
 
 .switch {
@@ -96,10 +101,45 @@ main {
     z-index: 10;
     /* 设置position后才能使该z-index生效，让.inner置于img之上 */
     position: relative;
+
+    box-sizing: border-box;
+    padding: 1.125rem 1.5rem 1.125rem;
 }
 
-.inner > h2 {
+.inner > header {
     color: whitesmoke;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.inner > header > h2 {
+    font-size: 1.125rem;
+    font-weight: 300;
+}
+
+.inner > header > span {
+    font-size: 2rem;
+}
+
+.inner > div {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-block-start: -0.5rem;
+}
+
+.current {
+    color: whitesmoke;
+    font-size: 2rem;
+    font-weight: 300;
+}
+
+.previous {
+    color: var(--navy-200);
+    font-size: 0.9rem;
 }
 
 .work {
